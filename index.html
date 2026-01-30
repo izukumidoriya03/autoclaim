@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AutoClaim</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- LOGIN / SIGNUP CHOICE -->
+  <section id="landing">
+    <h2>Welcome to AutoClaim</h2>
+    <p>AI + Blockchain Insurance Claims</p>
+
+    <button onclick="goToSignup()">Create Account</button>
+    <button class="secondary" onclick="goToLogin()">Login</button>
+  </section>
+
+  <!-- LOGIN -->
+  <section id="login" class="hidden">
+    <h2>Login</h2>
+    <input placeholder="Username">
+    <input type="password" placeholder="Password">
+    <button onclick="showProgress(goToHome)">Login</button>
+  </section>
+
+  <!-- SIGNUP -->
+  <section id="signup" class="hidden">
+    <h2>Create Account</h2>
+
+    <input id="name" placeholder="Full Name">
+    <input id="email" placeholder="Email">
+    <input id="govtId" placeholder="Govt ID / Aadhaar">
+
+    <button onclick="saveUser()">Continue</button>
+  </section>
+
+  <!-- eKYC -->
+  <section id="kyc" class="hidden">
+    <h2>Blockchain e-KYC</h2>
+    <p>Verifying identity using public key</p>
+
+    <div class="key-box">Public Key: 0xA92F...9B21</div>
+
+    <button onclick="updateKYC()">Verification Successful</button>
+  </section>
+
+  <!-- CLAIM -->
+  <section id="home" class="hidden">
+    <h2>Submit Insurance Claim</h2>
+
+    <input id="policy" placeholder="Policy Number">
+    <input id="bank" placeholder="Bank Account Number">
+    <input id="location" placeholder="Accident Location">
+    <input type="file" accept="video/*">
+
+    <button onclick="saveClaim()">Submit Claim</button>
+  </section>
+
+  <!-- ML -->
+  <section id="ml" class="hidden">
+    <h2>AI Claim Validation</h2>
+    <p>ML model classifying accident footage…</p>
+  </section>
+
+  <!-- CONTRACT -->
+  <section id="contract" class="hidden">
+    <h2>Smart Contract Execution</h2>
+    <p class="success">✔ Claim Approved</p>
+    <button onclick="showProgress(goToSuccess)">Execute Contract</button>
+  </section>
+
+  <!-- SUCCESS -->
+  <section id="success" class="hidden">
+    <h2>🎉 Claim Approved</h2>
+    <p class="amount">₹50,000 credited to your bank account</p>
+  </section>
+
+  <!-- PROGRESS SCREEN -->
+  <section id="progressScreen" class="hidden">
+    <div class="progress-wrapper">
+      <div class="progress">
+        <div class="progress-value"></div>
+      </div>
+    </div>
+    <p class="status">Processing…</p>
+  </section>
+
+</div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>
