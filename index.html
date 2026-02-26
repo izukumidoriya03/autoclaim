@@ -1,105 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>AutoClaim</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- Google Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <title>Dark Pattern Buster – Basic Scanner (Simulation)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+    }
+    header {
+      background: linear-gradient(90deg, #020617, #1e293b);
+      padding: 20px;
+      text-align: center;
+    }
+    h1 { color: #38bdf8; margin: 0; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 20px; }
+    .card {
+      background: #020617;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.6);
+    }
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .btn-primary { background: #38bdf8; color: #020617; }
+    .btn-secondary { background: #475569; color: white; }
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      margin-top: 10px;
+    }
+    .progress {
+      margin-top: 10px;
+      height: 10px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar {
+      height: 100%;
+      width: 0%;
+      background: #22c55e;
+      transition: width 0.3s ease;
+    }
+    .result {
+      margin-top: 15px;
+    }
+    .pattern {
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 8px 0;
+    }
+    .risk-high { color: #ef4444; }
+    .risk-medium { color: #facc15; }
+    .risk-low { color: #22c55e; }
+  </style>
 </head>
-
 <body>
+
+<header>
+  <h1>🕵️ Dark Pattern Buster</h1>
+  <p>Basic Dark Pattern Scanner (Simulation)</p>
+</header>
 
 <div class="container">
 
-  <!-- LOGIN / SIGNUP CHOICE -->
-  <section id="landing">
-    <h2>Welcome to AutoClaim</h2>
-    <p>AI + Blockchain Insurance Claims</p>
+  <div class="card">
+    <h2>🔍 Scan Product Page</h2>
+    <input id="urlInput" type="text" placeholder="Paste Amazon / Flipkart product URL here..." />
+    <br/><br/>
+    <button class="btn btn-primary" onclick="startScan()">Start Scan</button>
 
-    <button onclick="goToSignup()">Create Account</button>
-    <button class="secondary" onclick="goToLogin()">Login</button>
-  </section>
-
-  <!-- LOGIN -->
-  <section id="login" class="hidden">
-    <h2>Login</h2>
-    <input placeholder="Username">
-    <input type="password" placeholder="Password">
-    <button onclick="showProgress(goToHome)">Login</button>
-  </section>
-
-  <!-- SIGNUP -->
-  <section id="signup" class="hidden">
-    <h2>Create Account</h2>
-
-    <input id="name" placeholder="Full Name">
-    <input id="email" placeholder="Email">
-    <input id="govtId" placeholder="Govt ID / Aadhaar">
-
-    <button onclick="saveUser()">Continue</button>
-  </section>
-
-  <!-- eKYC -->
-  <section id="kyc" class="hidden">
-    <h2>Blockchain e-KYC</h2>
-    <p>Verifying identity using public key</p>
-
-    <div class="key-box">Public Key: 0xA92F...9B21</div>
-
-    <button onclick="updateKYC()">Verification Successful</button>
-  </section>
-
-  <!-- CLAIM -->
-  <section id="home" class="hidden">
-    <h2>Submit Insurance Claim</h2>
-
-    <input id="policy" placeholder="Policy Number">
-    <input id="bank" placeholder="Bank Account Number">
-    <input id="location" placeholder="Accident Location">
-    <input type="file" accept="video/*">
-
-    <button onclick="saveClaim()">Submit Claim</button>
-  </section>
-
-  <!-- ML -->
-  <section id="ml" class="hidden">
-    <h2>AI Claim Validation</h2>
-    <p>ML model classifying accident footage…</p>
-  </section>
-
-  <!-- CONTRACT -->
-  <section id="contract" class="hidden">
-    <h2>Smart Contract Execution</h2>
-    <p class="success">✔ Claim Approved</p>
-    <button onclick="showProgress(goToSuccess)">Execute Contract</button>
-  </section>
-
-  <!-- SUCCESS -->
-  <section id="success" class="hidden">
-    <h2>🎉 Claim Approved</h2>
-    <p class="amount">₹50,000 credited to your bank account</p>
-  </section>
-
-  <!-- PROGRESS SCREEN -->
-  <section id="progressScreen" class="hidden">
-    <div class="progress-wrapper">
-      <div class="progress">
-        <div class="progress-value"></div>
-      </div>
+    <div class="progress">
+      <div class="bar" id="progressBar"></div>
     </div>
-    <p class="status">Processing…</p>
-  </section>
+
+    <p id="scanStatus"></p>
+  </div>
+
+  <div class="card">
+    <h2>🚨 Scan Results</h2>
+    <div id="results" class="result">
+      <p>No scan performed yet.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📊 Risk Score</h2>
+    <p id="riskScore">Scan a page to calculate risk.</p>
+  </div>
 
 </div>
 
-<!-- Firebase SDKs -->
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script>
+  function startScan() {
+    const url = document.getElementById("urlInput").value;
+    const progressBar = document.getElementById("progressBar");
+    const scanStatus = document.getElementById("scanStatus");
+    const results = document.getElementById("results");
+    const riskScore = document.getElementById("riskScore");
 
-<script src="script.js"></script>
+    if (!url) {
+      alert("Please enter a URL to scan.");
+      return;
+    }
+
+    results.innerHTML = "";
+    riskScore.innerHTML = "Scanning...";
+    scanStatus.innerText = "Scanning page for dark patterns...";
+    progressBar.style.width = "0%";
+
+    let progress = 0;
+    const interval = setInterval(() => {
+      progress += 20;
+      progressBar.style.width = progress + "%";
+
+      if (progress >= 100) {
+        clearInterval(interval);
+        showResults(url);
+        scanStatus.innerText = "Scan completed.";
+      }
+    }, 400);
+  }
+
+  function showResults(url) {
+    const results = document.getElementById("results");
+    const riskScore = document.getElementById("riskScore");
+
+    // Fake detection logic based on keywords
+    let detected = [];
+
+    if (url.toLowerCase().includes("amazon")) {
+      detected.push({ name: "Fake Scarcity", risk: "High", desc: "Low stock warnings detected." });
+      detected.push({ name: "Pre-selected Add-ons", risk: "Medium", desc: "Warranty auto-selected." });
+    }
+
+    if (url.toLowerCase().includes("flipkart")) {
+      detected.push({ name: "Countdown Timer Pressure", risk: "Medium", desc: "Limited time deal banner found." });
+      detected.push({ name: "Hidden Charges", risk: "High", desc: "Delivery charges revealed at checkout." });
+    }
+
+    if (detected.length === 0) {
+      detected.push({ name: "Generic Dark Pattern", risk: "Low", desc: "Potential misleading UI nudges detected." });
+    }
+
+    let high = detected.filter(d => d.risk === "High").length;
+    let medium = detected.filter(d => d.risk === "Medium").length;
+    let score = high * 40 + medium * 20;
+
+    results.innerHTML = "";
+    detected.forEach(d => {
+      const div = document.createElement("div");
+      div.className = "pattern";
+      div.innerHTML = `
+        <b>${d.name}</b> 
+        <span class="risk-${d.risk.toLowerCase()}">(${d.risk} Risk)</span>
+        <p>${d.desc}</p>
+      `;
+      results.appendChild(div);
+    });
+
+    riskScore.innerHTML = `Overall Dark Pattern Risk Score: <b>${score}/100</b>`;
+  }
+</script>
+
 </body>
 </html>
